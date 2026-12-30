@@ -104,7 +104,7 @@ const Hero = (): JSX.Element => {
 
           <div
             ref={aboutRef}
-            className={`mt-4 align-self-start text-start hero-about-block hero-about-popup${aboutOpen ? ' is-open' : ''}`}
+            className={`mt-4 align-self-end text-start hero-about-block hero-about-popup${aboutOpen ? ' is-open' : ''}`}
           >
             <button
               type="button"

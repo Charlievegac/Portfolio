@@ -142,7 +142,7 @@ select {
   position: relative;
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
 }
 
 .hero-about-trigger {
@@ -167,7 +167,8 @@ select {
   display: none;
   position: absolute;
   top: calc(100% + 0.7rem);
-  left: 0;
+  right: 0;
+  left: auto;
   z-index: 6;
   width: max-content;
   max-width: min(100vw - 2rem, 36rem);
@@ -203,13 +204,14 @@ select {
 @media (min-width: 992px) {
   .hero-about-card {
     top: 0;
-    left: calc(100% + 0.7rem);
+    right: calc(100% + 0.7rem);
+    left: auto;
   }
 
   .hero-about-card::before {
     top: 0;
-    left: -0.7rem;
-    right: auto;
+    right: -0.7rem;
+    left: auto;
     width: 0.7rem;
     height: 100%;
   }
@@ -239,7 +241,7 @@ select {
   }
 
   .hero-about-block {
-    align-self: flex-start !important;
+    align-self: flex-end !important;
     text-align: left !important;
     margin-top: 1.25rem !important;
     max-width: 100% !important;
