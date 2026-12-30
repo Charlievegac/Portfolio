@@ -138,16 +138,81 @@ select {
   }
 }
 
+.hero-about-popup {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-about-trigger {
+  min-width: 6.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  padding: 0.55rem 1.3rem;
+}
+
+.hero-about-trigger:hover,
+.hero-about-trigger:focus-visible,
+.hero-about-popup.is-open .hero-about-trigger {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 0.2rem rgba(34, 197, 94, 0.25);
+  color: #fff;
+}
+
 .hero-about-card {
-  width: fit-content;
-  max-width: 100%;
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.7rem);
+  left: 0;
+  z-index: 6;
+  width: max-content;
+  max-width: min(100vw - 2rem, 36rem);
   padding: 1.1rem 1.25rem 1.15rem;
   border-radius: 1.1rem;
   border: 1px solid rgba(220, 220, 220, 0.42);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.08) 100%);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: linear-gradient(180deg, rgba(12, 16, 14, 0.92) 0%, rgba(8, 10, 9, 0.94) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 6px 30px rgba(0, 0, 0, 0.4);
+}
+
+.hero-about-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.7rem;
+  height: 0.7rem;
+}
+
+.hero-about-popup.is-open .hero-about-card,
+.hero-about-popup:has(.hero-about-trigger:focus-visible) .hero-about-card {
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-about-popup:hover .hero-about-card {
+    display: block;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-about-card {
+    top: 0;
+    left: calc(100% + 0.7rem);
+  }
+
+  .hero-about-card::before {
+    top: 0;
+    left: -0.7rem;
+    right: auto;
+    width: 0.7rem;
+    height: 100%;
+  }
 }
 
 .hero-about-list {
@@ -219,6 +284,8 @@ select {
   }
 
   .hero-about-card {
+    width: min(100%, calc(100vw - 1.5rem));
+    max-width: calc(100vw - 1.5rem);
     padding: 0.95rem 1rem 1rem;
   }
 

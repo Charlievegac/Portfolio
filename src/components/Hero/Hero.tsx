@@ -1,8 +1,24 @@
+import { useEffect, useRef, useState } from 'react';
 import { Container } from 'react-bootstrap';
 import AppButton from '../AppButton/AppButton';
 
 const Hero = (): JSX.Element => {
   const heroImageUrl = `${import.meta.env.BASE_URL}hero-field.webp`;
+  const aboutRef = useRef<HTMLDivElement>(null);
+  const [aboutOpen, setAboutOpen] = useState(false);
+
+  useEffect(() => {
+    if (!aboutOpen) return;
+
+    const closeIfOutside = (event: PointerEvent): void => {
+      if (aboutRef.current && !aboutRef.current.contains(event.target as Node)) {
+        setAboutOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', closeIfOutside);
+    return () => document.removeEventListener('pointerdown', closeIfOutside);
+  }, [aboutOpen]);
 
   return (
     <section
@@ -86,32 +102,51 @@ const Hero = (): JSX.Element => {
             </div>
           </div>
 
-          <div className="mt-4 align-self-start text-start hero-about-block hero-about-card">
-            <h2 className="mb-2" style={{ fontSize: '1.35em', letterSpacing: '0.06em' }}>
-              More About Me:
-            </h2>
-            <ul className="mb-0 hero-about-list">
-              <li>
-                Fourth-generation farmer from <span style={{ color: '#22c55e' }}>Jalisco</span>, Mexico
-              </li>
-              <li>
-                Making <span style={{ color: '#22c55e' }}>agriculture</span> more sustainable and efficient
-              </li>
-              <li>
-                Investing in <span style={{ color: '#22c55e' }}>undervalued</span> and{' '}
-                <span style={{ color: '#22c55e' }}>high-risk</span> stocks
-              </li>
-              <li>
-                Cooking, <span style={{ color: '#22c55e' }}>eating</span>, and trying new restaurants
-              </li>
-              <li>
-                <span style={{ color: '#22c55e' }}>Strategy games</span> like Rainbow Six Siege and Monopoly
-              </li>
-              <li>2:00am business ideas with friends</li>
-              <li>
-                Exploring the <span style={{ color: '#22c55e' }}>outdoors</span> and nature
-              </li>
-            </ul>
+          <div
+            ref={aboutRef}
+            className={`mt-4 align-self-start text-start hero-about-block hero-about-popup${aboutOpen ? ' is-open' : ''}`}
+          >
+            <button
+              type="button"
+              className="hero-about-trigger rounded-pill fw-bold"
+              aria-expanded={aboutOpen}
+              aria-controls="hero-about-card"
+              onClick={() => {
+                if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                  return;
+                }
+                setAboutOpen((open) => !open);
+              }}
+            >
+              MORE ABOUT ME
+            </button>
+            <div id="hero-about-card" className="hero-about-card" role="tooltip">
+              <h2 className="mb-2" style={{ fontSize: '1.35em', letterSpacing: '0.06em' }}>
+                More About Me:
+              </h2>
+              <ul className="mb-0 hero-about-list">
+                <li>
+                  Fourth-generation farmer from <span style={{ color: '#22c55e' }}>Jalisco</span>, Mexico
+                </li>
+                <li>
+                  Making <span style={{ color: '#22c55e' }}>agriculture</span> more sustainable and efficient
+                </li>
+                <li>
+                  Investing in <span style={{ color: '#22c55e' }}>undervalued</span> and{' '}
+                  <span style={{ color: '#22c55e' }}>high-risk</span> stocks
+                </li>
+                <li>
+                  Cooking, <span style={{ color: '#22c55e' }}>eating</span>, and trying new restaurants
+                </li>
+                <li>
+                  <span style={{ color: '#22c55e' }}>Strategy games</span> like Rainbow Six Siege and Monopoly
+                </li>
+                <li>2:00am business ideas with friends</li>
+                <li>
+                  Exploring the <span style={{ color: '#22c55e' }}>outdoors</span> and nature
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </Container>
