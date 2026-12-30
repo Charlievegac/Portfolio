@@ -150,22 +150,12 @@ select {
   align-items: flex-start;
 }
 
-.hero-about-trigger {
-  min-width: 6.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background: rgba(255, 255, 255, 0.04);
-  color: #fff;
-  font-size: 0.95rem;
-  letter-spacing: 0.08em;
-  padding: 0.55rem 1.3rem;
-}
-
 .hero-about-trigger:hover,
 .hero-about-trigger:focus-visible,
 .hero-about-popup.is-open .hero-about-trigger {
-  border-color: #22c55e;
-  box-shadow: 0 0 0 0.2rem rgba(34, 197, 94, 0.25);
-  color: #fff;
+  border-color: #22c55e !important;
+  box-shadow: 0 0 0 0.2rem rgba(34, 197, 94, 0.25) !important;
+  color: #fff !important;
 }
 
 .hero-about-card {
@@ -308,8 +298,7 @@ select {
     width: 100%;
   }
 
-  .hero-cta-row .app-button,
-  .hero-about-trigger {
+  .hero-cta-row .app-button {
     min-width: 0 !important;
     font-size: 0.72rem !important;
     letter-spacing: 0.03em !important;

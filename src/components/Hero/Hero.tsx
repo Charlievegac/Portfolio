@@ -168,20 +168,28 @@ const Hero = (): JSX.Element => {
                 onMouseEnter={keepCardOnScreen}
                 onFocus={keepCardOnScreen}
               >
-                <button
-                  type="button"
+                <AppButton
+                  title="ABOUT ME"
                   className="hero-about-trigger rounded-pill fw-bold"
+                  action="toggle_about_me"
                   aria-expanded={aboutOpen}
                   aria-controls="hero-about-card"
+                  style={{
+                    minWidth: '6.9rem',
+                    border: '1px solid rgba(255,255,255,0.72)',
+                    background: 'rgba(255,255,255,0.04)',
+                    color: '#fff',
+                    fontSize: '0.95rem',
+                    letterSpacing: '0.08em',
+                    padding: '0.55rem 1.3rem'
+                  }}
                   onClick={() => {
                     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
                       return;
                     }
                     setAboutOpen((open) => !open);
                   }}
-                >
-                  MORE ABOUT ME
-                </button>
+                />
                 <div id="hero-about-card" className="hero-about-card" role="tooltip">
                   <h2 className="mb-2" style={{ fontSize: '1.35em', letterSpacing: '0.06em' }}>
                     More About Me:
