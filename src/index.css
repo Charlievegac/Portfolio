@@ -138,11 +138,16 @@ select {
   }
 }
 
+.hero-cta-row {
+  position: relative;
+  z-index: 6;
+}
+
 .hero-about-popup {
   position: relative;
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 
 .hero-about-trigger {
@@ -167,11 +172,13 @@ select {
   display: none;
   position: absolute;
   top: calc(100% + 0.7rem);
-  right: 0;
-  left: auto;
+  left: 0;
+  right: auto;
   z-index: 6;
   width: max-content;
   max-width: min(100vw - 2rem, 36rem);
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
   padding: 1.1rem 1.25rem 1.15rem;
   border-radius: 1.1rem;
   border: 1px solid rgba(220, 220, 220, 0.42);
@@ -204,14 +211,14 @@ select {
 @media (min-width: 992px) {
   .hero-about-card {
     top: 0;
-    right: calc(100% + 0.7rem);
-    left: auto;
+    left: calc(100% + 0.7rem);
+    right: auto;
   }
 
   .hero-about-card::before {
     top: 0;
-    right: -0.7rem;
-    left: auto;
+    left: -0.7rem;
+    right: auto;
     width: 0.7rem;
     height: 100%;
   }
@@ -240,11 +247,25 @@ select {
     padding-top: 7.8rem !important;
   }
 
+  .hero-cta-row {
+    width: 100%;
+  }
+
+  .hero-about-popup {
+    position: static;
+  }
+
   .hero-about-block {
-    align-self: flex-end !important;
+    align-self: flex-start !important;
     text-align: left !important;
-    margin-top: 1.25rem !important;
     max-width: 100% !important;
+  }
+
+  .hero-about-card {
+    left: 0;
+    right: auto;
+    width: min(100%, calc(100vw - 1.5rem));
+    max-width: calc(100vw - 1.5rem);
   }
 
   .knowledge-card {
@@ -281,12 +302,23 @@ select {
     white-space: normal !important;
   }
 
-  .hero-about-block {
-    width: 100% !important;
+  .hero-cta-row {
+    flex-wrap: nowrap !important;
+    gap: 0.4rem !important;
+    width: 100%;
+  }
+
+  .hero-cta-row .app-button,
+  .hero-about-trigger {
+    min-width: 0 !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.03em !important;
+    padding: 0.48rem 0.62rem !important;
+    white-space: nowrap;
   }
 
   .hero-about-card {
-    width: min(100%, calc(100vw - 1.5rem));
+    width: min(36rem, calc(100vw - 1.5rem));
     max-width: calc(100vw - 1.5rem);
     padding: 0.95rem 1rem 1rem;
   }
