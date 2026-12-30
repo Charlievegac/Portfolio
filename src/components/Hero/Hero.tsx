@@ -50,7 +50,7 @@ const Hero = (): JSX.Element => {
               <br />
               Developing <span style={{ color: '#22c55e' }}> Full-Stack Applications</span>, <span style={{ color: '#22c55e' }}> Machine Learning</span>, and <span style={{ color: '#22c55e' }}> AI Tools + Automations</span>.
               <br />
-              To Help Improve|Optimize|Scale <span style={{ color: '#22c55e' }}>Business Operations</span> and Provide Valuable Insights.
+              To Help Improve <span style={{ color: '#22c55e' }}>Business Operations</span> and Provide <span style={{ color: '#22c55e' }}>Useful Insights</span>.
             </p>
             <div className="d-flex flex-wrap gap-3 mt-4 pt-1">
               <AppButton
@@ -86,35 +86,30 @@ const Hero = (): JSX.Element => {
             </div>
           </div>
 
-          <div className="mt-4 align-self-start text-start hero-about-block" style={{ maxWidth: '42rem' }}>
-            <h2 className="mb-2" style={{ fontSize: '1.5em', letterSpacing: '0.06em' }}>
+          <div className="mt-4 align-self-start text-start hero-about-block hero-about-card">
+            <h2 className="mb-2" style={{ fontSize: '1.35em', letterSpacing: '0.06em' }}>
               More About Me:
             </h2>
-            <ul
-              className="mb-0"
-              style={{
-                paddingLeft: '1.2rem',
-                fontSize: '1.2em',
-                fontWeight: 500,
-                lineHeight: 1.5,
-                letterSpacing: '0.03em'
-              }}
-            >
+            <ul className="mb-0 hero-about-list">
               <li>
-                Fourth-generation farmer from <span style={{ color: '#22c55e' }}>Jalisco</span>, Mexico. I want{' '}
-                <span style={{ color: '#22c55e' }}>agriculture</span> more sustainable and efficient.
+                Fourth-generation farmer from <span style={{ color: '#22c55e' }}>Jalisco</span>, Mexico
+              </li>
+              <li>
+                Making <span style={{ color: '#22c55e' }}>agriculture</span> more sustainable and efficient
               </li>
               <li>
                 Investing in <span style={{ color: '#22c55e' }}>undervalued</span> and{' '}
-                <span style={{ color: '#22c55e' }}>high-risk</span> stocks.
+                <span style={{ color: '#22c55e' }}>high-risk</span> stocks
               </li>
               <li>
-                Cooking and trying new restaurants, with an emphasis on{' '}
-                <span style={{ color: '#22c55e' }}>eating</span>.
+                Cooking, <span style={{ color: '#22c55e' }}>eating</span>, and trying new restaurants
               </li>
               <li>
-                <span style={{ color: '#22c55e' }}>Strategy games</span>, 2:00am business ideas with friends, and the{' '}
-                <span style={{ color: '#22c55e' }}>outdoors</span>.
+                <span style={{ color: '#22c55e' }}>Strategy games</span> like Rainbow Six Siege and Monopoly
+              </li>
+              <li>2:00am business ideas with friends</li>
+              <li>
+                Exploring the <span style={{ color: '#22c55e' }}>outdoors</span> and nature
               </li>
             </ul>
           </div>
