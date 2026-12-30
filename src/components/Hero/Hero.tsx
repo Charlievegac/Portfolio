@@ -1,8 +1,24 @@
+import { useEffect, useRef, useState } from 'react';
 import { Container } from 'react-bootstrap';
 import AppButton from '../AppButton/AppButton';
 
 const Hero = (): JSX.Element => {
   const heroImageUrl = `${import.meta.env.BASE_URL}hero-field.webp`;
+  const aboutRef = useRef<HTMLDivElement>(null);
+  const [aboutOpen, setAboutOpen] = useState(false);
+
+  useEffect(() => {
+    if (!aboutOpen) return;
+
+    const closeIfOutside = (event: PointerEvent): void => {
+      if (aboutRef.current && !aboutRef.current.contains(event.target as Node)) {
+        setAboutOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', closeIfOutside);
+    return () => document.removeEventListener('pointerdown', closeIfOutside);
+  }, [aboutOpen]);
 
   return (
     <section
@@ -48,9 +64,9 @@ const Hero = (): JSX.Element => {
               <br />
               Passionate about <span style={{ color: '#22c55e' }}> Software </span> and <span style={{ color: '#22c55e' }}> Agriculture</span> and <span style={{ color: '#22c55e' }}> Finance</span>.
               <br />
-              Developing <span style={{ color: '#22c55e' }}> Full-Stack Applications </span> and other Projects.
+              Developing <span style={{ color: '#22c55e' }}> Full-Stack Applications</span>, <span style={{ color: '#22c55e' }}> Machine Learning</span>, and <span style={{ color: '#22c55e' }}> AI Tools + Automations</span>.
               <br />
-              To Help Improve|Optimize|Scale <span style={{ color: '#22c55e' }}>Business Operations</span> and Provide Valuable Insights.
+              To Help Improve <span style={{ color: '#22c55e' }}>Business Operations</span> and Provide <span style={{ color: '#22c55e' }}>Useful Insights</span>.
             </p>
             <div className="d-flex flex-wrap gap-3 mt-4 pt-1">
               <AppButton
@@ -86,28 +102,51 @@ const Hero = (): JSX.Element => {
             </div>
           </div>
 
-          <div className="mt-4 align-self-end text-end hero-about-block" style={{ maxWidth: '65rem' }}>
-            <h2 className="mb-1" style={{ fontSize: '1.75em', letterSpacing: '0.06em' }}>
-              More About Me:
-            </h2>
-            <ul
-              className="mb-0 ps-0"
-              style={{
-                listStyle: 'disc inside',
-                fontSize: '1.5em',
-                fontWeight: 500,
-                lineHeight: 1.45,
-                letterSpacing: '0.03em'
+          <div
+            ref={aboutRef}
+            className={`mt-4 align-self-start text-start hero-about-block hero-about-popup${aboutOpen ? ' is-open' : ''}`}
+          >
+            <button
+              type="button"
+              className="hero-about-trigger rounded-pill fw-bold"
+              aria-expanded={aboutOpen}
+              aria-controls="hero-about-card"
+              onClick={() => {
+                if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                  return;
+                }
+                setAboutOpen((open) => !open);
               }}
             >
-              <li>Fourth Generation Farmer From <span style={{ color: '#22c55e' }}>Jalisco</span>, Mexico</li>
-              <li>I Love <span style={{ color: '#22c55e' }}>Agriculture</span> and want to help make it more <span style={{ color: '#22c55e' }}>Sustainable</span> and <span style={{ color: '#22c55e' }}>Efficient</span></li>
-              <li>Investing in Long-Term <span style={{ color: '#22c55e' }}>Undervalued</span> as well as <span style={{ color: '#22c55e' }}>High-Risk</span> Stocks "Very Counterintuitive"</li>
-              <li>Cooking, Eating, and Trying New Restaurants <span style={{ color: '#22c55e' }}>"Emphasis on Eating"</span></li>
-              <li>Coperation and <span style={{ color: '#22c55e' }}>Strategy Games</span> like Rainbow Six Siege, Monopoly, etc.</li>
-              <li>Ideating and Creating Random Businesses at 2:00am with Friends</li>
-              <li>Exploring the <span style={{ color: '#22c55e' }}>Outdoors</span> and <span style={{ color: '#22c55e' }}>Nature</span></li>
-            </ul>
+              MORE ABOUT ME
+            </button>
+            <div id="hero-about-card" className="hero-about-card" role="tooltip">
+              <h2 className="mb-2" style={{ fontSize: '1.35em', letterSpacing: '0.06em' }}>
+                More About Me:
+              </h2>
+              <ul className="mb-0 hero-about-list">
+                <li>
+                  Fourth-generation farmer from <span style={{ color: '#22c55e' }}>Jalisco</span>, Mexico
+                </li>
+                <li>
+                  Making <span style={{ color: '#22c55e' }}>agriculture</span> more sustainable and efficient
+                </li>
+                <li>
+                  Investing in <span style={{ color: '#22c55e' }}>undervalued</span> and{' '}
+                  <span style={{ color: '#22c55e' }}>high-risk</span> stocks
+                </li>
+                <li>
+                  Cooking, <span style={{ color: '#22c55e' }}>eating</span>, and trying new restaurants
+                </li>
+                <li>
+                  <span style={{ color: '#22c55e' }}>Strategy games</span> like Rainbow Six Siege and Monopoly
+                </li>
+                <li>2:00am business ideas with friends</li>
+                <li>
+                  Exploring the <span style={{ color: '#22c55e' }}>outdoors</span> and nature
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </Container>
