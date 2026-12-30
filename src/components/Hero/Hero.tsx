@@ -122,7 +122,10 @@ const Hero = (): JSX.Element => {
               }}
             >
               <span className="d-inline-block hero-intro-first-line">
-                Current Junior @ USC Studying Computer Science + Business Administration.
+                Computer Science & Business Administration Senior{' '}
+                <span className="hero-usc-affiliation">
+                  @ <span className="hero-usc-mark">USC</span>
+                </span>
               </span>
               <br />
               Passionate about <span style={{ color: '#22c55e' }}> Software </span> and <span style={{ color: '#22c55e' }}> Agriculture</span> and <span style={{ color: '#22c55e' }}> Finance</span>.
