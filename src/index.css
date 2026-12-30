@@ -143,6 +143,21 @@ select {
   z-index: 6;
 }
 
+.hero-usc-affiliation {
+  white-space: nowrap;
+}
+
+.hero-usc-mark {
+  color: #ffcc00;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  -webkit-text-stroke: 0.7px #990000;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 0.08em #990000,
+    0 0.06em 0.16em rgba(0, 0, 0, 0.72);
+}
+
 .hero-about-popup {
   position: relative;
   display: inline-flex;
