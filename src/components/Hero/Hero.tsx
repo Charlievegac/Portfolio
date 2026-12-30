@@ -48,7 +48,7 @@ const Hero = (): JSX.Element => {
               <br />
               Passionate about <span style={{ color: '#22c55e' }}> Software </span> and <span style={{ color: '#22c55e' }}> Agriculture</span> and <span style={{ color: '#22c55e' }}> Finance</span>.
               <br />
-              Developing <span style={{ color: '#22c55e' }}> Full-Stack Applications </span> and other Projects.
+              Developing <span style={{ color: '#22c55e' }}> Full-Stack Applications</span>, <span style={{ color: '#22c55e' }}> Machine Learning</span>, and <span style={{ color: '#22c55e' }}> AI Tools + Automations</span>.
               <br />
               To Help Improve|Optimize|Scale <span style={{ color: '#22c55e' }}>Business Operations</span> and Provide Valuable Insights.
             </p>
