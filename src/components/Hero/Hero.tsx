@@ -86,27 +86,36 @@ const Hero = (): JSX.Element => {
             </div>
           </div>
 
-          <div className="mt-4 align-self-end text-end hero-about-block" style={{ maxWidth: '65rem' }}>
-            <h2 className="mb-1" style={{ fontSize: '1.75em', letterSpacing: '0.06em' }}>
+          <div className="mt-4 align-self-start text-start hero-about-block" style={{ maxWidth: '42rem' }}>
+            <h2 className="mb-2" style={{ fontSize: '1.5em', letterSpacing: '0.06em' }}>
               More About Me:
             </h2>
             <ul
-              className="mb-0 ps-0"
+              className="mb-0"
               style={{
-                listStyle: 'disc inside',
-                fontSize: '1.5em',
+                paddingLeft: '1.2rem',
+                fontSize: '1.2em',
                 fontWeight: 500,
-                lineHeight: 1.45,
+                lineHeight: 1.5,
                 letterSpacing: '0.03em'
               }}
             >
-              <li>Fourth Generation Farmer From <span style={{ color: '#22c55e' }}>Jalisco</span>, Mexico</li>
-              <li>I Love <span style={{ color: '#22c55e' }}>Agriculture</span> and want to help make it more <span style={{ color: '#22c55e' }}>Sustainable</span> and <span style={{ color: '#22c55e' }}>Efficient</span></li>
-              <li>Investing in Long-Term <span style={{ color: '#22c55e' }}>Undervalued</span> as well as <span style={{ color: '#22c55e' }}>High-Risk</span> Stocks "Very Counterintuitive"</li>
-              <li>Cooking, Eating, and Trying New Restaurants <span style={{ color: '#22c55e' }}>"Emphasis on Eating"</span></li>
-              <li>Coperation and <span style={{ color: '#22c55e' }}>Strategy Games</span> like Rainbow Six Siege, Monopoly, etc.</li>
-              <li>Ideating and Creating Random Businesses at 2:00am with Friends</li>
-              <li>Exploring the <span style={{ color: '#22c55e' }}>Outdoors</span> and <span style={{ color: '#22c55e' }}>Nature</span></li>
+              <li>
+                Fourth-generation farmer from <span style={{ color: '#22c55e' }}>Jalisco</span>, Mexico. I want{' '}
+                <span style={{ color: '#22c55e' }}>agriculture</span> more sustainable and efficient.
+              </li>
+              <li>
+                Investing in <span style={{ color: '#22c55e' }}>undervalued</span> and{' '}
+                <span style={{ color: '#22c55e' }}>high-risk</span> stocks.
+              </li>
+              <li>
+                Cooking and trying new restaurants, with an emphasis on{' '}
+                <span style={{ color: '#22c55e' }}>eating</span>.
+              </li>
+              <li>
+                <span style={{ color: '#22c55e' }}>Strategy games</span>, 2:00am business ideas with friends, and the{' '}
+                <span style={{ color: '#22c55e' }}>outdoors</span>.
+              </li>
             </ul>
           </div>
         </div>
