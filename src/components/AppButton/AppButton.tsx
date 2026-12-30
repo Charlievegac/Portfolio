@@ -12,6 +12,8 @@ interface AppButtonProps {
   className?: string;
   style?: CSSProperties;
   disabled?: boolean;
+  'aria-expanded'?: boolean;
+  'aria-controls'?: string;
 }
 
 const AppButton = ({
@@ -24,7 +26,9 @@ const AppButton = ({
   type = 'button',
   className,
   style,
-  disabled = false
+  disabled = false,
+  'aria-expanded': ariaExpanded,
+  'aria-controls': ariaControls
 }: AppButtonProps): JSX.Element => {
   const resolvedAction = action ?? (href ? `navigate:${href}` : type);
   const baseStyle: CSSProperties = {
@@ -46,6 +50,8 @@ const AppButton = ({
       className={`app-button rounded-pill fw-bold ${className ?? ''}`.trim()}
       style={{ ...baseStyle, ...style }}
       disabled={disabled}
+      aria-expanded={ariaExpanded}
+      aria-controls={ariaControls}
       onClick={() => onClick?.(title, resolvedAction)}
     >
       {title}
