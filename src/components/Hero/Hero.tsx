@@ -20,6 +20,69 @@ const Hero = (): JSX.Element => {
     return () => document.removeEventListener('pointerdown', closeIfOutside);
   }, [aboutOpen]);
 
+  const keepCardOnScreen = (): void => {
+    const card = aboutRef.current?.querySelector<HTMLElement>('.hero-about-card');
+    const trigger = aboutRef.current?.querySelector<HTMLElement>('.hero-about-trigger');
+    if (!card || !trigger) return;
+
+    card.style.marginLeft = '0px';
+    card.style.top = '';
+    card.style.bottom = '';
+    card.style.maxHeight = '';
+    card.style.overflowY = '';
+
+    window.requestAnimationFrame(() => {
+      const rect = card.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const viewportWidth = Math.min(
+        window.innerWidth,
+        document.documentElement.clientWidth,
+        window.visualViewport?.width ?? window.innerWidth
+      );
+      const viewportHeight = Math.min(
+        window.innerHeight,
+        window.visualViewport?.height ?? window.innerHeight
+      );
+      const pad = 12;
+      let shift = 0;
+      if (rect.right > viewportWidth - pad) {
+        shift -= rect.right - (viewportWidth - pad);
+      }
+      if (rect.left + shift < pad) {
+        shift += pad - (rect.left + shift);
+      }
+      card.style.marginLeft = `${shift}px`;
+
+      const triggerRect = trigger.getBoundingClientRect();
+      const spaceBelow = viewportHeight - triggerRect.bottom - pad;
+      const spaceAbove = triggerRect.top - pad;
+      const opensBelow = viewportWidth < 992;
+      if (opensBelow && rect.height > spaceBelow && spaceAbove > spaceBelow) {
+        card.style.top = 'auto';
+        card.style.bottom = 'calc(100% + 0.7rem)';
+      }
+
+      const placed = card.getBoundingClientRect();
+      const available = viewportHeight - pad * 2;
+      if (placed.height > available) {
+        card.style.maxHeight = `${available}px`;
+        card.style.overflowY = 'auto';
+      }
+      if (placed.top < pad) {
+        card.style.top = `${pad - triggerRect.top}px`;
+        card.style.bottom = 'auto';
+      }
+    });
+  };
+
+  useEffect(() => {
+    if (!aboutOpen) return;
+    keepCardOnScreen();
+    window.addEventListener('resize', keepCardOnScreen);
+    return () => window.removeEventListener('resize', keepCardOnScreen);
+  }, [aboutOpen]);
+
   return (
     <section
       id="home"
@@ -68,7 +131,7 @@ const Hero = (): JSX.Element => {
               <br />
               To Help Improve <span style={{ color: '#22c55e' }}>Business Operations</span> and Provide <span style={{ color: '#22c55e' }}>Useful Insights</span>.
             </p>
-            <div className="d-flex flex-wrap gap-3 mt-4 pt-1">
+            <div className="d-flex flex-wrap align-items-center gap-3 mt-4 pt-1 hero-cta-row">
               <AppButton
                 title="CONTACT"
                 href="#contact"
@@ -99,53 +162,54 @@ const Hero = (): JSX.Element => {
                   padding: '0.55rem 1.3rem'
                 }}
               />
-            </div>
-          </div>
-
-          <div
-            ref={aboutRef}
-            className={`mt-4 align-self-end text-start hero-about-block hero-about-popup${aboutOpen ? ' is-open' : ''}`}
-          >
-            <button
-              type="button"
-              className="hero-about-trigger rounded-pill fw-bold"
-              aria-expanded={aboutOpen}
-              aria-controls="hero-about-card"
-              onClick={() => {
-                if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-                  return;
-                }
-                setAboutOpen((open) => !open);
-              }}
-            >
-              MORE ABOUT ME
-            </button>
-            <div id="hero-about-card" className="hero-about-card" role="tooltip">
-              <h2 className="mb-2" style={{ fontSize: '1.35em', letterSpacing: '0.06em' }}>
-                More About Me:
-              </h2>
-              <ul className="mb-0 hero-about-list">
-                <li>
-                  Fourth-generation farmer from <span style={{ color: '#22c55e' }}>Jalisco</span>, Mexico
-                </li>
-                <li>
-                  Making <span style={{ color: '#22c55e' }}>agriculture</span> more sustainable and efficient
-                </li>
-                <li>
-                  Investing in <span style={{ color: '#22c55e' }}>undervalued</span> and{' '}
-                  <span style={{ color: '#22c55e' }}>high-risk</span> stocks
-                </li>
-                <li>
-                  Cooking, <span style={{ color: '#22c55e' }}>eating</span>, and trying new restaurants
-                </li>
-                <li>
-                  <span style={{ color: '#22c55e' }}>Strategy games</span> like Rainbow Six Siege and Monopoly
-                </li>
-                <li>2:00am business ideas with friends</li>
-                <li>
-                  Exploring the <span style={{ color: '#22c55e' }}>outdoors</span> and nature
-                </li>
-              </ul>
+              <div
+                ref={aboutRef}
+                className={`hero-about-block hero-about-popup${aboutOpen ? ' is-open' : ''}`}
+                onMouseEnter={keepCardOnScreen}
+                onFocus={keepCardOnScreen}
+              >
+                <button
+                  type="button"
+                  className="hero-about-trigger rounded-pill fw-bold"
+                  aria-expanded={aboutOpen}
+                  aria-controls="hero-about-card"
+                  onClick={() => {
+                    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                      return;
+                    }
+                    setAboutOpen((open) => !open);
+                  }}
+                >
+                  MORE ABOUT ME
+                </button>
+                <div id="hero-about-card" className="hero-about-card" role="tooltip">
+                  <h2 className="mb-2" style={{ fontSize: '1.35em', letterSpacing: '0.06em' }}>
+                    More About Me:
+                  </h2>
+                  <ul className="mb-0 hero-about-list">
+                    <li>
+                      Fourth-generation farmer from <span style={{ color: '#22c55e' }}>Jalisco</span>, Mexico
+                    </li>
+                    <li>
+                      Making <span style={{ color: '#22c55e' }}>agriculture</span> more sustainable and efficient
+                    </li>
+                    <li>
+                      Investing in <span style={{ color: '#22c55e' }}>undervalued</span> and{' '}
+                      <span style={{ color: '#22c55e' }}>high-risk</span> stocks
+                    </li>
+                    <li>
+                      Cooking, <span style={{ color: '#22c55e' }}>eating</span>, and trying new restaurants
+                    </li>
+                    <li>
+                      <span style={{ color: '#22c55e' }}>Strategy games</span> like Rainbow Six Siege and Monopoly
+                    </li>
+                    <li>2:00am business ideas with friends</li>
+                    <li>
+                      Exploring the <span style={{ color: '#22c55e' }}>outdoors</span> and nature
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </div>
