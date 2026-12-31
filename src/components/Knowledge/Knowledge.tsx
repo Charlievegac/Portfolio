@@ -3,44 +3,53 @@ import { Badge, Container } from 'react-bootstrap';
 
 interface SkillCard {
   id: string;
-  code: string;
   title: string;
   description: string;
   tags: string[];
 }
 
+const PROJECT_ORG_TAGS = new Set(['AGROV', 'CHADI', 'Citadel', 'USC FCCCHR']);
+
 const skillCards: SkillCard[] = [
   {
     id: 'card-01',
-    code: '(01)',
     title: 'Full-Stack Development',
-    description:
-      'Designing and building complete web applications from frontend to backend - including user interfaces, APIs, databases, authentication, and deployment.',
-    tags: ['React', 'Django', 'REST API', 'NoSQL', 'JWT', 'Git']
+    description: 'Building full-stack applications with Python, React.js, Django, and Git.',
+    tags: ['Python', 'React.js', 'Django', 'Git', 'Full-stack Development', 'AGROV', 'CHADI']
   },
   {
     id: 'card-02',
-    code: '(02)',
-    title: 'Backend Engineer',
-    description:
-      'Designing scalable backend systems and APIs that power web and mobile applications, with a focus on performance, clean architecture, and data integrity.',
-    tags: ['Python', 'Django ORM', 'REST API', 'Database Design', 'Error Handling']
+    title: 'AI Tools & Automation',
+    description: 'Using AI Tools, LLM Skills Development, RAG, MCPs, Machine Learning, and Claude.',
+    tags: ['AI Tools', 'RAG', 'MCPs', 'Claude', 'Machine Learning', 'CHADI', 'AGROV']
   },
   {
     id: 'card-03',
-    code: '(03)',
-    title: 'Frontend Dev & UI/UX',
+    title: 'Backend & API Design',
     description:
-      'Designing and building responsive, user-friendly interfaces that combine strong visual design with clean, scalable React architecture.',
-    tags: ['React', 'Figma', 'Axios', 'Bootstrap', 'Git']
+      'Designing REST API endpoints for authentication, simulated trades, and portfolio tracking.',
+    tags: ['Python', 'Django', 'Flask', 'MySQL', 'API Design', 'AGROV', 'CHADI', 'Citadel']
   },
   {
     id: 'card-04',
-    code: '(04)',
-    title: 'Data & Automation',
+    title: 'Frontend Development',
     description:
-      'Building automation scripts and data workflows that reduce manual effort, improve reporting quality, and speed up decision-making.',
-    tags: ['TypeScript', 'Python', 'ETL', 'SQL', 'Automation']
+      'Building interfaces with React.js and designing with Figma, using Cursor and Claude, Git, and MCPs.',
+    tags: ['React.js', 'Figma', 'Cursor and Claude', 'Git', 'AGROV']
+  },
+  {
+    id: 'card-05',
+    title: 'Data Analytics',
+    description:
+      'Working with MySQL and Machine Learning, fetching stock prices, and validating flow and hydrostatic tests.',
+    tags: ['MySQL', 'Machine Learning', 'Python', 'AGROV', 'USC FCCCHR', 'Citadel']
+  },
+  {
+    id: 'card-06',
+    title: 'Documentation',
+    description:
+      'Developed the skill to document software requirements, from user cases, to the requirements, to the changes and tasks needed to be completed in agile development.',
+    tags: ['Microsoft 365']
   }
 ];
 
@@ -111,20 +120,13 @@ const Knowledge = (): JSX.Element => {
                 scrollSnapAlign: 'start'
               }}
             >
-              <p
-                className="mb-2"
-                style={{
-                  color: '#22c55e',
-                  fontSize: 'clamp(1rem, 1.2vw, 1.4rem)',
-                  fontWeight: 500,
-                  letterSpacing: '0.08em'
-                }}
-              >
-                {card.code}
-              </p>
               <h3
                 className="mb-2 fw-bold"
-                style={{ fontSize: 'clamp(0.95rem, 1.1vw, 1.3rem)', letterSpacing: '0.05em' }}
+                style={{
+                  color: '#22c55e',
+                  fontSize: 'clamp(1.1rem, 1.3vw, 1.5rem)',
+                  letterSpacing: '0.05em'
+                }}
               >
                 {card.title}
               </h3>
@@ -140,22 +142,27 @@ const Knowledge = (): JSX.Element => {
                 {card.description}
               </p>
               <div className="d-flex flex-wrap gap-2 mt-auto">
-                {card.tags.map((tag) => (
-                  <Badge
-                    key={`${card.id}-${index}-${tag}`}
-                    bg="secondary"
-                    className="rounded-pill fw-medium"
-                    style={{
-                      background: 'rgba(148,163,184,0.34)',
-                      color: '#e5e7eb',
-                      fontSize: '0.68rem',
-                      letterSpacing: '0.05em',
-                      padding: '0.28rem 0.55rem'
-                    }}
-                  >
-                    {tag}
-                  </Badge>
-                ))}
+                {card.tags.map((tag) => {
+                  const isProjectOrgTag = PROJECT_ORG_TAGS.has(tag);
+                  return (
+                    <Badge
+                      key={`${card.id}-${index}-${tag}`}
+                      bg="secondary"
+                      className={`rounded-pill fw-medium${isProjectOrgTag ? ' knowledge-tag-org' : ''}`}
+                      style={{
+                        background: isProjectOrgTag
+                          ? 'rgba(34, 197, 94, 0.22)'
+                          : 'rgba(148,163,184,0.34)',
+                        color: isProjectOrgTag ? '#22c55e' : '#e5e7eb',
+                        fontSize: '0.68rem',
+                        letterSpacing: '0.05em',
+                        padding: '0.28rem 0.55rem'
+                      }}
+                    >
+                      {tag}
+                    </Badge>
+                  );
+                })}
               </div>
             </article>
           ))}
